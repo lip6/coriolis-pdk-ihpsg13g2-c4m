@@ -106,11 +106,12 @@ def _routing():
         cfg.etesian.spaceMargin = 0.10
         cfg.etesian.uniformDensity = True
         cfg.etesian.densityVariation = 0.05
+        cfg.etesian.densificationMode = 'Old'
         cfg.etesian.routingDriven = False
         cfg.etesian.latchUpDistance = u(30.0 - 1.0)
         cfg.etesian.diodeName = 'diode_w1'
         cfg.etesian.antennaInsertThreshold = 0.50
-        cfg.etesian.tieName = None
+        cfg.etesian.tieName = 'tie'
         cfg.etesian.antennaGateMaxWL = u(500.0)
         cfg.etesian.antennaDiodeMaxWL = u(50000.0)
         cfg.etesian.feedNames = 'tie,decap_w0'
