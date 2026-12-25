@@ -31,6 +31,15 @@ analogTechnologyTable = \
     , ('transistorMaxL'                             , 1.3        , Length           , 'Undefined')
     , ('transistorMinW'                             , 0.7        , Length           , 'Gat.e p.26')
     , ('transistorMaxW'                             , 7.0        , Length           , 'Undefined')
+
+    # SG13G2 LV MOS implant-mask policy (Layout Rules Rev. 0.4, Sec. 4.2).
+    # At mask generation nSD = NOT (pSD OR nSD:block) OR nSD:drawing.
+    # Explicit nSD:drawing is only allowed for Rhigh (Sec. 6.5, Rhi.b note 1).
+    # Oroshi MOS stacks must therefore omit N+ drawing polygons, while
+    # retaining the N+ active regions, well ties and contacts. P+ remains
+    # explicit. The nSD layer itself stays available for other devices.
+    , ('drawNImplant'                              , 0.0        , Unit             , 'Sec. 4.2; Rhi.b note 1')
+    , ('drawPImplant'                              , 1.0        , Unit             , 'Sec. 5.10')
                                                                 
     # NWell 5.1 p.18  -->  nWell                              
     , ('minWidth'          , 'NWell'                , 0.62       , Length           , 'NW.a')
@@ -73,10 +82,17 @@ analogTechnologyTable = \
     , ('minSpacing'        , 'pSD'                  , 0.31       , Length           , 'pSD.b')
     , ('minArea'           , 'pSD'                  , 0.25       , Area             , 'pSD.k')
     , ('minEnclosure'      , 'pSD'    , 'Activ'     , 0.18       , Length|Asymmetric, 'pSD.c')
+    # When N+ is implicit, MOS stacks must space the explicit pSD mask
+    # from the opposite (N+) active region, not from an nSD mask edge.
+    # Use the conservative maximum for both well contexts: pSD.d = 0.18
+    # in PWell and pSD.d1 = 0.03 in NWell. The present generic rule
+    # interface does not distinguish these two well contexts.
+    , ('minSpacing'        , 'pSD'    , 'Activ'     , 0.18       , Length           , 'pSD.d / pSD.d1')
     , ('minSpacing'        , 'pSD'    , 'nSD'       , 0.0        , Length           , 'N/A')
 
     # nSD 4.2 p.16  --> nImplant
-    # Note: nSD is not a real layer, it is NOT (pSD OR nSD:block) OR nSD:drawing
+    # The physical N+ implant is derived for MOS; keep the explicit drawing
+    # layer and existing rules for other uses (e.g. Rhigh resistors).
     , ('minWidth'          , 'nSD'                  , 0.31       , Length           , 'pSD.a')
     , ('minSpacing'        , 'nSD'                  , 0.31       , Length           , 'pSD.b')
     , ('minArea'           , 'nSD'                  , 0.25       , Area             , 'pSD.k')
