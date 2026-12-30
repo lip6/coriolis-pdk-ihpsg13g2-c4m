@@ -143,13 +143,32 @@ analogTechnologyTable = \
     , ('minWidth'          , 'TopVia1'             , 0.42  , Length           , '')
     , ('maxWidth'          , 'TopVia1'             , 0.42  , Length           , '')
     , ('minSpacing'        , 'TopVia1'             , 0.42  , Length           , '')
-    , ('minEnclosure'      , 'Metal5'   , 'TopVia1',(0.01, 0.01), Length|Asymmetric, '')
+    , ('minEnclosure'      , 'Metal5'   , 'TopVia1',(0.10, 0.10), Length|Asymmetric, 'TV1.c')
     , ('minEnclosure'      , 'TopMetal1', 'TopVia1',(0.42, 0.42), Length|Asymmetric, '')
     , ('minWidth'          , 'TopVia2'             , 0.9   , Length           , '')
     , ('maxWidth'          , 'TopVia2'             , 0.9   , Length           , '')
     , ('minSpacing'        , 'TopVia2'             , 1.06  , Length           , '')
     , ('minEnclosure'      , 'TopMetal1', 'TopVia2',(0.5, 0.5), Length|Asymmetric, '')
     , ('minEnclosure'      , 'TopMetal2', 'TopVia2',(0.5, 0.5), Length|Asymmetric, '')
+    # Oroshi opt-in MIM layout profile (SG13G2 Layout Rules 6.11).
+    # Scalar electrical coefficients in fF/um^2, fF/um and um.
+    , ('MIMLayoutProfile'  , 1.0, Unit, 'Oroshi lateral-contact MIM topology')
+    , ('MIMCap'            , 1.5, Unit, 'Process specification CMIMA')
+    , ('MIMPerimeterCap'   , 0.04, Unit, 'Process specification CMIMP')
+    , ('MIMDimensionDelta' , 0.01, Unit, 'PCell cmim_lwd')
+    , ('minWidth',   'MIM', 1.14, Length, 'MIM.a')
+    , ('minSpacing', 'MIM', 0.60, Length, 'MIM.b')
+    , ('MIMMinArea', 1.30, Unit, 'MIM.f (um^2)')
+    , ('MIMMaxArea', 5625.0, Unit, 'MIM.g (um^2)')
+    , ('minEnclosure', 'Metal5', 'MIM', 0.60, Length|Asymmetric, 'MIM.c')
+    , ('minWidth',   'Vmim', 0.42, Length, 'TV1.a')
+    , ('minSpacing', 'Vmim', 0.84, Length, 'Conservative PCell via spacing')
+    , ('minEnclosure', 'MIM', 'Vmim', 0.36, Length|Asymmetric, 'MIM.d')
+    , ('minEnclosure', 'TopMetal1', 'Vmim', 0.42, Length|Asymmetric, 'TV1.d')
+    , ('minSpacing', 'TopMetal1', 'MIM', 0.60, Length, 'MIM.e for separate conductors')
+    # Lateral ordinary vias must stay outside the capacitor marker. Use
+    # conservative spacing; the access-metal spacing is enforced separately.
+    , ('minSpacing', 'TopVia1', 'MIM', 0.60, Length, 'Conservative lateral clearance')
     , ('minWidth'          , 'Passiv'              , 40.0, Length             , '')
     , ('minSpacing'        , 'Passiv'              , 3.5 , Length             , '')
     , ('minEnclosure'      , 'TopMetal2', 'Passiv', (2.1, 2.1), Length|Asymmetric, '')
@@ -770,6 +789,14 @@ def _setup_techno():
     tech.addLayerAlias(    'Metal5',   'metal5' )
     tech.addLayerAlias( 'TopMetal1',   'metal6' )
     tech.addLayerAlias( 'TopMetal2',   'metal7' )
+    # MIM layer roles are local to Oroshi; do not remap routing-layer aliases.
+    tech.addLayerAlias('MIM',       'mimTopPlate')
+    tech.addLayerAlias('Metal5',    'mimBottomPlate')
+    tech.addLayerAlias('TopMetal1', 'mimAccessMetal')
+    tech.addLayerAlias('Vmim',      'mimTopCut')
+    tech.addLayerAlias('TopVia1',   'mimBottomCut')
+    tech.addLayerAlias('TopVia1',   'mimRoutingCut')
+
 
 
 def _setup_devices ():
