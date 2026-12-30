@@ -73,6 +73,9 @@ analogTechnologyTable = \
     , ('minSpacing'        , 'pSD'                  , 0.31       , Length           , 'pSD.b')
     , ('minArea'           , 'pSD'                  , 0.25       , Area             , 'pSD.k')
     , ('minEnclosure'      , 'pSD'    , 'Activ'     , 0.18       , Length|Asymmetric, 'pSD.c')
+    # The intrinsic gate is Activ intersect GatPoly, not the whole poly wire.
+    # This MOS stack uses the LV gate (ThickGateOx is not generated).
+    , ('minGateEnclosure'  , 'pSD'    , 'GatPoly'   , (0.30, 0.30), Length|Asymmetric, 'pSD.i')
     , ('minSpacing'        , 'pSD'    , 'nSD'       , 0.0        , Length           , 'N/A')
 
     # nSD 4.2 p.16  --> nImplant
